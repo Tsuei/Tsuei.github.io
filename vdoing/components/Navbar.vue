@@ -130,8 +130,11 @@ $navbar-horizontal-padding = 1.5rem
     position relative
     
   .nav-links
-    margin-left 35rem // 1.5rem
+    position absolute
+    left 50% // margin-left 35rem // 1.5rem
+    transform translateX(-50%)
     vertical-align top
+    white-space nowrap
     
   .links
     padding-left 1.5rem

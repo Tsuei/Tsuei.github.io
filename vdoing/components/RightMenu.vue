@@ -19,34 +19,80 @@
   </div>
 </template>
 
+
 <script>
 export default {
   data() {
     return {
       headers: [],
-      hashText: ''
+      hashText: '',
+      observer: null
     }
   },
   mounted() {
     this.getHeadersData()
     this.getHashText()
+    this.initObserver()
+  },
+  beforeDestroy() {
+    if (this.observer) {
+      this.observer.disconnect()
+    }
   },
   watch: {
     $route() {
       this.headers = this.$page.headers
       this.getHashText()
+      this.$nextTick(() => {
+        this.initObserver()
+      })
     }
   },
   methods: {
     getHeadersData() {
-      this.headers = this.$page.headers
+      this.headers = this.$page.headers || []
     },
+
     getHashText() {
-      this.hashText = decodeURIComponent(window.location.hash.slice(1))
+      this.hashText = decodeURIComponent(
+        window.location.hash.slice(1)
+      )
+    },
+
+    initObserver() {
+      if (this.observer) {
+        this.observer.disconnect()
+      }
+
+      const options = {
+        root: null,
+        rootMargin: '-10% 0px -80% 0px',
+        threshold: 0
+      }
+
+      this.observer = new IntersectionObserver(entries => {
+        const visible = entries
+          .filter(entry => entry.isIntersecting)
+          .sort((a, b) =>
+            a.boundingClientRect.top - b.boundingClientRect.top
+          )
+
+        if (visible.length) {
+          this.hashText = decodeURIComponent(
+            visible[0].target.id
+          )
+        }
+      }, options)
+
+      this.headers.forEach(item => {
+        const el = document.getElementById(item.slug)
+        if (el) this.observer.observe(el)
+      })
     }
   }
 }
 </script>
+
 
 <style lang='stylus'>
 .theme-style-line

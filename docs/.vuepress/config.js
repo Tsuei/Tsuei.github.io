@@ -20,13 +20,15 @@ module.exports = {
     // 导航配置
     nav: [
       { text: '首頁', link: '/' }, // 首页文件位于.vuepress/index.md
-      { text: '詩文',
+      { text: '歌詩', // 詩文
         link: '/Poem/2-2/',
       //   items: [
       //     { text: '乙巳', link: '/Poem/1/' },
       //     { text: '丙午', link: '/Poem/2/' },
       //   ],
       },
+      { text: '說林', link: '/Essay/Preface/' },
+
       // { text: '流溢編', link: '/Note/' },
 
       
@@ -272,7 +274,8 @@ module.exports = {
     footer: {
       createYear: 2024, // 博客创建年份
       copyrightInfo:
-        'Ektropia Tsuei | <a href="https://github.com/tsuei/tsuei.github.io/blob/main/LICENSE" target="_blank">MIT License</a>', // 博客版权信息，支持a标签
+        // 'Ektropia Tsuei | <a href="https://github.com/tsuei/tsuei.github.io/blob/main/LICENSE" target="_blank">MIT License</a>', // 博客版权信息，支持a标签
+        'Ektropia Tsuei | <strong>All Rights Reserved.</strong>',
     },
 
     // 插入hmtl(广告)模块
@@ -311,6 +314,15 @@ module.exports = {
         src: 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js',
       },
     ], // 网站关联Google AdSense 与 html格式广告支持（你可以去掉）
+
+    [ // 使用 Cloudflare Web Analytics 收集訪問數據
+    'script',
+      {
+        type: 'module',
+        src: 'https://static.cloudflareinsights.com/beacon.min.js',
+        'data-cf-beacon': '{"token":"07b34e3efece42f7ae4f638e02d03eac"}'
+      }
+    ]
   ],
 
   // 插件配置
