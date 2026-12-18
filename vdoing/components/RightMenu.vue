@@ -24,70 +24,105 @@
 export default {
   data() {
     return {
-      headers: [],
-      hashText: '',
-      observer: null
+      headers: [],  // 當前文章的標題列表
+      hashText: ''  // 當前激活標題的 slug，用於控制右側目錄高亮
     }
   },
+
   mounted() {
+    // 初始化文章標題及當前錨點
     this.getHeadersData()
     this.getHashText()
-    this.initObserver()
+
+    // 監聽頁面滾動，動態更新右側目錄的高亮狀態
+    // passive: true 表示不會阻止瀏覽器的默認滾動行為
+    window.addEventListener('scroll', this.updateActiveHeader, {
+      passive: true
+    })
+
+    // 等待頁面 DOM 渲染完成後，再判斷當前應激活的標題
+    this.$nextTick(() => {
+      this.updateActiveHeader()
+    })
   },
+
   beforeDestroy() {
-    if (this.observer) {
-      this.observer.disconnect()
-    }
+    // 組件銷毀時移除滾動監聽，避免內存洩漏
+    window.removeEventListener('scroll', this.updateActiveHeader)
   },
+
   watch: {
+    // 路由發生變化時，重新獲取新文章的標題列表
     $route() {
-      this.headers = this.$page.headers
+      this.headers = this.$page.headers || []
       this.getHashText()
+
+      // 等待新頁面的 DOM 渲染完成後，重新計算高亮標題
       this.$nextTick(() => {
-        this.initObserver()
+        this.updateActiveHeader()
       })
     }
   },
+
   methods: {
+    // 獲取當前文章的標題數據
     getHeadersData() {
       this.headers = this.$page.headers || []
     },
 
+    // 獲取 URL 中的錨點，並解碼為實際標題 slug
     getHashText() {
       this.hashText = decodeURIComponent(
         window.location.hash.slice(1)
       )
     },
 
-    initObserver() {
-      if (this.observer) {
-        this.observer.disconnect()
-      }
+    // 根據頁面滾動位置，動態更新右側目錄的激活項目
+    updateActiveHeader() {
+      // 沒有標題時無須進行判斷
+      if (!this.headers.length) return
 
-      const options = {
-        root: null,
-        rootMargin: '-10% 0px -80% 0px',
-        threshold: 0
-      }
+      // 設定激活判斷基準線：
+      // 標題頂部距離視口頂端不超過 8px 時，視為已經到達當前閱讀位置
+      const offset = 8
 
-      this.observer = new IntersectionObserver(entries => {
-        const visible = entries
-          .filter(entry => entry.isIntersecting)
-          .sort((a, b) =>
-            a.boundingClientRect.top - b.boundingClientRect.top
-          )
+      // 默認激活第一個標題，適用於尚未滾動到任何標題的情況
+      let activeHeader = this.headers[0]
 
-        if (visible.length) {
-          this.hashText = decodeURIComponent(
-            visible[0].target.id
-          )
-        }
-      }, options)
-
-      this.headers.forEach(item => {
+      // 按照文章標題的排列順序，逐一檢查其在視口中的位置
+      for (const item of this.headers) {
         const el = document.getElementById(item.slug)
-        if (el) this.observer.observe(el)
-      })
+
+        // 如果找不到對應的 DOM 元素，跳過該標題
+        if (!el) continue
+
+        // 獲取標題頂部相對於瀏覽器視口頂端的距離
+        const top = el.getBoundingClientRect().top
+
+        // 標題頂部越過判斷基準線，表示已經到達該標題
+        if (top <= offset) {
+          activeHeader = item
+        } else {
+          // 後續標題尚未到達基準線，無須繼續檢查
+          break
+        }
+      }
+
+      // 特殊情況：滾動到文章最底部時，激活最後一個標題
+      // 因為最後一個標題可能受文章剩餘高度限制，
+      // 無法真正滾動到視口頂端附近
+      const scrollBottom =
+        window.scrollY + window.innerHeight
+
+      const pageHeight =
+        document.documentElement.scrollHeight
+
+      if (scrollBottom >= pageHeight - 2) {
+        activeHeader = this.headers[this.headers.length - 1]
+      }
+
+      // 更新激活標題的 slug，Vue 會自動更新目錄中的 active 樣式
+      this.hashText = activeHeader.slug
     }
   }
 }

@@ -1,6 +1,7 @@
 <template>
   <router-link
     class="nav-link"
+    :class="{ 'router-link-active': isSectionActive }"
     :to="link"
     @focusout.native="focusoutAction"
     v-if="!isExternal(link)"
@@ -35,10 +36,19 @@ export default {
     },
 
     exact () {
+      // Preserve the original exact matching behavior.
       if (this.$site.locales) {
         return Object.keys(this.$site.locales).some(rootLink => rootLink === this.link)
       }
       return this.link === '/'
+    },
+
+    // Check whether the current route belongs to this navigation section.
+    isSectionActive () {
+      const prefix = this.item.activeMatch
+
+      // Only apply custom matching when activeMatch is configured.
+      return prefix && this.$route.path.startsWith(prefix)
     }
   },
 

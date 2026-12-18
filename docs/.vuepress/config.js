@@ -21,13 +21,17 @@ module.exports = {
     nav: [
       { text: '首頁', link: '/' }, // 首页文件位于.vuepress/index.md
       { text: '歌詩', // 詩文
-        link: '/Poem/2-2/',
+        link: '/Poem/Preface/', // 2-2/
+        activeMatch: '/Poem/' // 實現於 v1.2 在本地主題修改的 NavLink.vue
       //   items: [
       //     { text: '乙巳', link: '/Poem/1/' },
       //     { text: '丙午', link: '/Poem/2/' },
       //   ],
       },
-      { text: '說林', link: '/Essay/Preface/' },
+      { text: '雜說', // 說林
+        link: '/Essay/Preface/',
+        activeMatch: '/Essay/'
+      },
 
       // { text: '流溢編', link: '/Note/' },
 

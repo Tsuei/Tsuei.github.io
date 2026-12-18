@@ -316,3 +316,38 @@ th, td
     display: none
   .page
     padding-top: 0 !important
+
+
+// ================================================================
+// 移动端正文排版（参考 Wikipedia）
+// ================================================================
+/**/
+@media (max-width: $MQMobile)
+
+  .page
+    padding-left 0               // 页面左侧边距
+    padding-right 0              // 页面右侧边距
+
+  {$contentClass}:not(.custom)
+    width 100%
+    max-width 100%
+    padding-left 0            // 正文容器左内边距
+    padding-right 0           // 正文容器右内边距
+    box-sizing border-box       // 内边距计入容器宽度
+
+    font-family -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif
+    font-size 16px               // 正文字号
+    line-height 1.65             // 正文默认行高
+
+    p
+      margin-top 8px             // 段落上方间距
+      margin-bottom 16px         // 段落下方间距
+      line-height 1.65           // 段落行高
+      overflow-wrap break-word   // 长单词自动换行
+
+
+// 移动端扩大正文宽度，一行合20个字同Wikipedia
+@media (max-width: $MQMobile)
+  .theme-container .theme-vdoing-wrapper
+    padding-left 20px !important
+    padding-right 15px !important
