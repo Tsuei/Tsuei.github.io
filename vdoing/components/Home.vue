@@ -366,7 +366,10 @@ export default {
           margin 0
           font-size 3.2rem
 
-          color #FFFFFF
+          color $bannerTextColor // #FFFFFF
+
+          white-space nowrap
+          
 
         .description, .action
           margin 1.5rem auto
@@ -376,7 +379,7 @@ export default {
           line-height 1.3
           opacity 0.9
 
-          color #FFFFFF
+          color $bannerTextColor // #FFFFFF
           
         .action-button
           display inline-block
@@ -548,4 +551,15 @@ export default {
   .main-wrapper
     @media (max-width 719px)
       margin-top -1px
+
+
+// 移动端标题字号自适应
+@media (max-width $MQMobile)
+  .home-wrapper
+    .banner
+      .banner-conent
+        .hero
+          h1
+            // color $bannerTextColorMobile
+            font-size 2.2rem
 </style>

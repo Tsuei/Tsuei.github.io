@@ -70,4 +70,14 @@ export default {
 .no-sidebar .footer
   width auto
   padding-left 1.5rem
+
+// 移动端页脚样式调整
+@media (max-width $MQMobile)
+  .footer
+    font-size 0.75rem             // 缩小页脚文字字号
+    padding 4rem 1rem 1rem        // 调整上下、左右内边距
+
+    .icons
+      .iconfont
+        font-size 1.10rem         // 缩小社交图标字号
 </style>
